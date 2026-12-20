@@ -114,6 +114,14 @@ void run(List<String> args) async {
   pod.webServer.addRoute(RootRoute(), '/');
   pod.webServer.addRoute(RootRoute(), '/index.html');
 
+  // Static privacy policy, required for Play Console/App Store listings.
+  pod.webServer.addRoute(
+    StaticRoute.file(
+      File(Uri(path: 'web/pages/privacy_policy.html').toFilePath()),
+    ),
+    '/privacy',
+  );
+
   // Serve all files in the web/static relative directory under /.
   // These are used by the default web page.
   final root = Directory(Uri(path: 'web/static').toFilePath());
