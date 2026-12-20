@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A&A's brand colors, sampled from the real logo
 /// (`assets/branding/logo.png`): a saturated gold "A" and a warm cream

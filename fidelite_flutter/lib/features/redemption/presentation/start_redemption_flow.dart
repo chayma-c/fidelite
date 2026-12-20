@@ -1,5 +1,5 @@
 import 'package:fidelite_client/fidelite_client.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../scanner/presentation/pages/qr_scanner_page.dart';
 import 'pages/reward_picker_page.dart';

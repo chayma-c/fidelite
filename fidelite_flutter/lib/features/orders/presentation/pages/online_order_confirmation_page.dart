@@ -1,5 +1,5 @@
 import 'package:fidelite_client/fidelite_client.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/money/millimes_formatting.dart';
 import '../controllers/cart_controller.dart';
