@@ -188,6 +188,8 @@ class TestEndpoints {
 
   late final _ShopStatusManagementEndpoint shopStatusManagement;
 
+  late final _AccountDeletionEndpoint accountDeletion;
+
   late final _EmailAuthEndpoint emailAuth;
 
   late final _JwtTokensEndpoint jwtTokens;
@@ -255,6 +257,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     shopStatusManagement = _ShopStatusManagementEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    accountDeletion = _AccountDeletionEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1330,6 +1336,47 @@ class _ShopStatusManagementEndpoint {
                   _localCallContext.arguments,
                 )
                 as _i3.Future<_i20.ShopStatusRecord>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _AccountDeletionEndpoint {
+  _AccountDeletionEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _i2.EndpointDispatch _endpointDispatch;
+
+  final _i2.SerializationManager _serializationManager;
+
+  _i3.Future<void> deleteMyAccount(
+    _i1.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'accountDeletion',
+            method: 'deleteMyAccount',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'accountDeletion',
+          methodName: 'deleteMyAccount',
+          parameters: _i1.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<void>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

@@ -421,6 +421,9 @@ scoped and independently revocable).
        handle /privacy* {
            reverse_proxy backend:8082
        }
+       handle /delete-account* {
+           reverse_proxy backend:8082
+       }
        handle {
            reverse_proxy backend:8080
        }
@@ -429,10 +432,11 @@ scoped and independently revocable).
    Everything stays on the API server (port 8080 — see `apiServer` in
    `config/production.yaml`) except the one path explicitly carved out.
    `webServer` (port 8082, serves `pod.webServer.addRoute(...)` routes like
-   `/privacy`) is otherwise kept at `publicHost: localhost` deliberately —
-   same as `insightsServer` — since nothing registered on it was ever meant
-   to be reachable from the open internet until the privacy policy page
-   needed to be. Any *other* future public web route needs its own
+   `/privacy` and `/delete-account`) is otherwise kept at
+   `publicHost: localhost` deliberately — same as `insightsServer` — since
+   nothing registered on it was ever meant to be reachable from the open
+   internet until these two pages needed to be. Any *other* future public
+   web route needs its own
    `handle` block added here the same way; don't widen this to a blanket
    `reverse_proxy backend:8082` catch-all.
 5. Add the DNS A record `fidelite.sansalearning.com` → the VPS's IP.

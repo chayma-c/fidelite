@@ -122,6 +122,16 @@ void run(List<String> args) async {
     '/privacy',
   );
 
+  // Public account-deletion instructions, required for Play Console/App
+  // Store listings -- the actual deletion itself happens via
+  // AccountDeletionEndpoint, called from the app's Settings menu.
+  pod.webServer.addRoute(
+    StaticRoute.file(
+      File(Uri(path: 'web/pages/delete_account.html').toFilePath()),
+    ),
+    '/delete-account',
+  );
+
   // Serve all files in the web/static relative directory under /.
   // These are used by the default web page.
   final root = Directory(Uri(path: 'web/static').toFilePath());

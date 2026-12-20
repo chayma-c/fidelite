@@ -546,6 +546,23 @@ class EndpointShopStatusManagement extends _i1.EndpointRef {
       );
 }
 
+/// {@category Endpoint}
+class EndpointAccountDeletion extends _i1.EndpointRef {
+  EndpointAccountDeletion(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'accountDeletion';
+
+  /// Anonymizes the caller's own account and permanently revokes its
+  /// login credentials -- see account_deletion_util.dart. Irreversible:
+  /// there's no "undelete", only a fresh registration under a new account.
+  _i2.Future<void> deleteMyAccount() => caller.callServerEndpoint<void>(
+    'accountDeletion',
+    'deleteMyAccount',
+    {},
+  );
+}
+
 /// Exposes serverpod_auth_idp's email/password login, registration, and
 /// password-reset flow to the client. All business logic lives in the
 /// module (`EmailIdpBaseEndpoint`) -- this class only needs to exist so the
@@ -849,6 +866,7 @@ class Client extends _i1.ServerpodClientShared {
     onlineOrderSettings = EndpointOnlineOrderSettings(this);
     shopStatus = EndpointShopStatus(this);
     shopStatusManagement = EndpointShopStatusManagement(this);
+    accountDeletion = EndpointAccountDeletion(this);
     emailAuth = EndpointEmailAuth(this);
     jwtTokens = EndpointJwtTokens(this);
     user = EndpointUser(this);
@@ -883,6 +901,8 @@ class Client extends _i1.ServerpodClientShared {
 
   late final EndpointShopStatusManagement shopStatusManagement;
 
+  late final EndpointAccountDeletion accountDeletion;
+
   late final EndpointEmailAuth emailAuth;
 
   late final EndpointJwtTokens jwtTokens;
@@ -907,6 +927,7 @@ class Client extends _i1.ServerpodClientShared {
     'onlineOrderSettings': onlineOrderSettings,
     'shopStatus': shopStatus,
     'shopStatusManagement': shopStatusManagement,
+    'accountDeletion': accountDeletion,
     'emailAuth': emailAuth,
     'jwtTokens': jwtTokens,
     'user': user,

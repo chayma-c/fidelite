@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/money/millimes_formatting.dart';
 import '../../../../core/serverpod/me_provider.dart';
+import '../../../../core/serverpod/serverpod_client_provider.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/theme_mode_menu_button.dart';
 import '../../../../core/update/update_available_banner.dart';
@@ -27,11 +28,35 @@ class WalletHomePage extends ConsumerWidget {
         titleSpacing: 0,
         actions: [
           const ThemeModeMenuButton(),
-          IconButton(
-            icon: const Icon(Icons.logout),
-            tooltip: 'Sign out',
-            onPressed: () =>
-                ref.read(authControllerProvider.notifier).signOut(),
+          PopupMenuButton<_AccountAction>(
+            icon: const Icon(Icons.more_vert),
+            onSelected: (action) async {
+              switch (action) {
+                case _AccountAction.signOut:
+                  await ref.read(authControllerProvider.notifier).signOut();
+                case _AccountAction.deleteAccount:
+                  await _confirmAndDeleteAccount(context, ref);
+              }
+            },
+            itemBuilder: (context) => const [
+              PopupMenuItem(
+                value: _AccountAction.signOut,
+                child: ListTile(
+                  leading: Icon(Icons.logout),
+                  title: Text('Sign out'),
+                ),
+              ),
+              PopupMenuItem(
+                value: _AccountAction.deleteAccount,
+                child: ListTile(
+                  leading: Icon(Icons.delete_forever, color: Colors.red),
+                  title: Text(
+                    'Delete my account',
+                    style: TextStyle(color: Colors.red),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -59,6 +84,47 @@ class WalletHomePage extends ConsumerWidget {
       ),
     );
   }
+}
+
+enum _AccountAction { signOut, deleteAccount }
+
+Future<void> _confirmAndDeleteAccount(BuildContext context, WidgetRef ref) async {
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text('Delete your account?'),
+      content: const Text(
+        'This permanently removes your login and personal details. Your '
+        'order history is kept (anonymized) for receipt records, but this '
+        "can't be undone.",
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: const Text('Cancel'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          style: TextButton.styleFrom(foregroundColor: Colors.red),
+          child: const Text('Delete'),
+        ),
+      ],
+    ),
+  );
+  if (confirmed != true) return;
+
+  try {
+    await ref.read(serverpodClientProvider).accountDeletion.deleteMyAccount();
+  } catch (e) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Could not delete account: $e')));
+    }
+    return;
+  }
+
+  await ref.read(authControllerProvider.notifier).signOut();
 }
 
 /// The wallet's "physical card" moment: a personal greeting and quick

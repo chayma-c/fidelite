@@ -40,6 +40,8 @@ shopStatus:
   - getStatus:
 shopStatusManagement:
   - setStatus:
+accountDeletion:
+  - deleteMyAccount:
 emailAuth:
   - startRegistration:
   - login:

@@ -26,21 +26,22 @@ import '../shop/online_order_public_settings_endpoint.dart' as _i12;
 import '../shop/online_order_settings_endpoint.dart' as _i13;
 import '../shop/shop_status_endpoint.dart' as _i14;
 import '../shop/shop_status_management_endpoint.dart' as _i15;
-import '../users/email_auth_endpoint.dart' as _i16;
-import '../users/jwt_tokens_endpoint.dart' as _i17;
-import '../users/user_endpoint.dart' as _i18;
+import '../users/account_deletion_endpoint.dart' as _i16;
+import '../users/email_auth_endpoint.dart' as _i17;
+import '../users/jwt_tokens_endpoint.dart' as _i18;
+import '../users/user_endpoint.dart' as _i19;
 import 'package:fidelite_server/src/generated/orders/order_item_input.dart'
-    as _i19;
-import 'package:fidelite_server/src/generated/orders/order_fulfillment_method.dart'
     as _i20;
-import 'package:fidelite_server/src/generated/orders/order_payment_method.dart'
+import 'package:fidelite_server/src/generated/orders/order_fulfillment_method.dart'
     as _i21;
-import 'package:fidelite_server/src/generated/shop/shop_open_status.dart'
+import 'package:fidelite_server/src/generated/orders/order_payment_method.dart'
     as _i22;
-import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
+import 'package:fidelite_server/src/generated/shop/shop_open_status.dart'
     as _i23;
-import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
+import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _i24;
+import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
+    as _i25;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
@@ -130,19 +131,25 @@ class Endpoints extends _i1.EndpointDispatch {
           'shopStatusManagement',
           null,
         ),
-      'emailAuth': _i16.EmailAuthEndpoint()
+      'accountDeletion': _i16.AccountDeletionEndpoint()
+        ..initialize(
+          server,
+          'accountDeletion',
+          null,
+        ),
+      'emailAuth': _i17.EmailAuthEndpoint()
         ..initialize(
           server,
           'emailAuth',
           null,
         ),
-      'jwtTokens': _i17.JwtTokensEndpoint()
+      'jwtTokens': _i18.JwtTokensEndpoint()
         ..initialize(
           server,
           'jwtTokens',
           null,
         ),
-      'user': _i18.UserEndpoint()
+      'user': _i19.UserEndpoint()
         ..initialize(
           server,
           'user',
@@ -358,17 +365,17 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'items': _i1.ParameterDescription(
               name: 'items',
-              type: _i1.getType<List<_i19.OrderItemInput>>(),
+              type: _i1.getType<List<_i20.OrderItemInput>>(),
               nullable: false,
             ),
             'fulfillmentMethod': _i1.ParameterDescription(
               name: 'fulfillmentMethod',
-              type: _i1.getType<_i20.OrderFulfillmentMethod>(),
+              type: _i1.getType<_i21.OrderFulfillmentMethod>(),
               nullable: false,
             ),
             'paymentMethod': _i1.ParameterDescription(
               name: 'paymentMethod',
-              type: _i1.getType<_i21.OrderPaymentMethod>(),
+              type: _i1.getType<_i22.OrderPaymentMethod>(),
               nullable: false,
             ),
             'deliveryAddress': _i1.ParameterDescription(
@@ -488,7 +495,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'items': _i1.ParameterDescription(
               name: 'items',
-              type: _i1.getType<List<_i19.OrderItemInput>>(),
+              type: _i1.getType<List<_i20.OrderItemInput>>(),
               nullable: false,
             ),
             'requestedTicketNumber': _i1.ParameterDescription(
@@ -792,7 +799,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'status': _i1.ParameterDescription(
               name: 'status',
-              type: _i1.getType<_i22.ShopOpenStatus>(),
+              type: _i1.getType<_i23.ShopOpenStatus>(),
               nullable: false,
             ),
           },
@@ -807,6 +814,23 @@ class Endpoints extends _i1.EndpointDispatch {
                         session,
                         params['status'],
                       ),
+        ),
+      },
+    );
+    connectors['accountDeletion'] = _i1.EndpointConnector(
+      name: 'accountDeletion',
+      endpoint: endpoints['accountDeletion']!,
+      methodConnectors: {
+        'deleteMyAccount': _i1.MethodConnector(
+          name: 'deleteMyAccount',
+          params: {},
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['accountDeletion'] as _i16.AccountDeletionEndpoint)
+                      .deleteMyAccount(session),
         ),
       },
     );
@@ -827,7 +851,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['emailAuth'] as _i16.EmailAuthEndpoint)
+              ) async => (endpoints['emailAuth'] as _i17.EmailAuthEndpoint)
                   .startRegistration(
                     session,
                     email: params['email'],
@@ -852,7 +876,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['emailAuth'] as _i16.EmailAuthEndpoint).login(
+                  (endpoints['emailAuth'] as _i17.EmailAuthEndpoint).login(
                     session,
                     email: params['email'],
                     password: params['password'],
@@ -876,7 +900,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['emailAuth'] as _i16.EmailAuthEndpoint)
+              ) async => (endpoints['emailAuth'] as _i17.EmailAuthEndpoint)
                   .verifyRegistrationCode(
                     session,
                     accountRequestId: params['accountRequestId'],
@@ -901,7 +925,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['emailAuth'] as _i16.EmailAuthEndpoint)
+              ) async => (endpoints['emailAuth'] as _i17.EmailAuthEndpoint)
                   .finishRegistration(
                     session,
                     registrationToken: params['registrationToken'],
@@ -921,7 +945,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['emailAuth'] as _i16.EmailAuthEndpoint)
+              ) async => (endpoints['emailAuth'] as _i17.EmailAuthEndpoint)
                   .startPasswordReset(
                     session,
                     email: params['email'],
@@ -945,7 +969,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['emailAuth'] as _i16.EmailAuthEndpoint)
+              ) async => (endpoints['emailAuth'] as _i17.EmailAuthEndpoint)
                   .verifyPasswordResetCode(
                     session,
                     passwordResetRequestId: params['passwordResetRequestId'],
@@ -970,7 +994,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['emailAuth'] as _i16.EmailAuthEndpoint)
+              ) async => (endpoints['emailAuth'] as _i17.EmailAuthEndpoint)
                   .finishPasswordReset(
                     session,
                     finishPasswordResetToken:
@@ -985,7 +1009,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['emailAuth'] as _i16.EmailAuthEndpoint)
+              ) async => (endpoints['emailAuth'] as _i17.EmailAuthEndpoint)
                   .hasAccount(session),
         ),
       },
@@ -1007,7 +1031,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['jwtTokens'] as _i17.JwtTokensEndpoint)
+              ) async => (endpoints['jwtTokens'] as _i18.JwtTokensEndpoint)
                   .refreshAccessToken(
                     session,
                     refreshToken: params['refreshToken'],
@@ -1027,13 +1051,13 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['user'] as _i18.UserEndpoint).getMe(session),
+                  (endpoints['user'] as _i19.UserEndpoint).getMe(session),
         ),
       },
     );
-    modules['serverpod_auth_core'] = _i23.Endpoints()
+    modules['serverpod_auth_core'] = _i24.Endpoints()
       ..initializeEndpoints(server);
-    modules['serverpod_auth_idp'] = _i24.Endpoints()
+    modules['serverpod_auth_idp'] = _i25.Endpoints()
       ..initializeEndpoints(server);
   }
 }
