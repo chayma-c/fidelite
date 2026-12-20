@@ -1,4 +1,4 @@
-package com.example.fidelite
+package com.sansalearning.fidelite
 
 import io.flutter.embedding.android.FlutterActivity
 

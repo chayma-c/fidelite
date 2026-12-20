@@ -21,7 +21,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.example.fidelite"
+    namespace = "com.sansalearning.fidelite"
     // Flutter's own default (36) is behind what a couple of plugins
     // (flutter_secure_storage, permission_handler_android) require; they're
     // backward compatible, so compiling against the higher version is safe.
@@ -35,7 +35,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.fidelite"
+        applicationId = "com.sansalearning.fidelite"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -49,10 +49,12 @@ android {
 
         ndk {
             // Native .so files (Flutter engine, ML Kit barcode scanner, ...)
-            // are prebuilt by their respective projects -- we never debug
-            // into them locally, so there's no reason to ship their debug
-            // symbols in the APK.
-            debugSymbolLevel = "none"
+            // are prebuilt by their respective projects, so these symbols
+            // are never useful for local debugging -- but Play Console's
+            // Android vitals uses them to symbolicate native crash/ANR
+            // reports automatically from the bundle metadata, so they're
+            // worth including for that channel.
+            debugSymbolLevel = "FULL"
         }
     }
 

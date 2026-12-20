@@ -447,7 +447,7 @@ scoped and independently revocable).
    ```
    firebase appdistribution:distribute \
      build/app/outputs/flutter-apk/app-arm64-v8a-release.apk \
-     --app "1:49035057524:android:9a47cbaf9a85865e4b3421" \
+     --app "1:49035057524:android:445bd25cb84ff63e4b3421" \
      --groups staff \
      --release-notes "What changed in this build"
    ```
