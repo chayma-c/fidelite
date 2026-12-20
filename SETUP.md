@@ -418,9 +418,23 @@ scoped and independently revocable).
    container:
    ```
    fidelite.sansalearning.com {
-       reverse_proxy backend:8080
+       handle /privacy* {
+           reverse_proxy backend:8082
+       }
+       handle {
+           reverse_proxy backend:8080
+       }
    }
    ```
+   Everything stays on the API server (port 8080 — see `apiServer` in
+   `config/production.yaml`) except the one path explicitly carved out.
+   `webServer` (port 8082, serves `pod.webServer.addRoute(...)` routes like
+   `/privacy`) is otherwise kept at `publicHost: localhost` deliberately —
+   same as `insightsServer` — since nothing registered on it was ever meant
+   to be reachable from the open internet until the privacy policy page
+   needed to be. Any *other* future public web route needs its own
+   `handle` block added here the same way; don't widen this to a blanket
+   `reverse_proxy backend:8082` catch-all.
 5. Add the DNS A record `fidelite.sansalearning.com` → the VPS's IP.
 6. Once traffic is confirmed working, rebuild the Flutter release APK with
    `fidelite_flutter/env/prod.json` — the first build that doesn't depend
